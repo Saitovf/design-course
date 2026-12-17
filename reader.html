@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Читалка · книги по дизайну</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='10' width='62' height='80' rx='6' fill='%23FFC21A' stroke='%2316140F' stroke-width='6'/><rect x='26' y='26' width='38' height='8' fill='%2316140F'/><rect x='26' y='42' width='30' height='6' fill='%2316140F'/></svg>">
+<style>
+:root{--r-bg:#FFFDF8;--r-ink:#1E1C18;--r-mut:#6B665C;--r-line:#E6DFD1;--r-code:#F3EEE4;--r-acc:#2350E0;--r-size:19px;--r-lh:1.75;--r-w:68ch;--r-font:'PT Serif',Georgia,serif}
+body.rd{background:var(--r-bg);color:var(--r-ink);transition:background .3s,color .3s}
+body.rd[data-theme="sepia"]{--r-bg:#F4ECD8;--r-ink:#3B2F22;--r-mut:#7A6A55;--r-line:#E0D3B8;--r-code:#EADFC6;--r-acc:#A0522D}
+body.rd[data-theme="dark"]{--r-bg:#161513;--r-ink:#E6E1D6;--r-mut:#9C968A;--r-line:#2E2C28;--r-code:#22211E;--r-acc:#8FA8FF}
+body.rd .nav{background:color-mix(in srgb,var(--r-bg) 90%,transparent);border-color:var(--r-line);color:var(--r-ink)}
+body.rd[data-theme="dark"] .nav .logo,body.rd[data-theme="dark"] .nav-links a{color:var(--r-ink)}
+.rd-wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:0;min-height:calc(100vh - 68px)}
+body.focus .rd-wrap{grid-template-columns:0 minmax(0,1fr) 0}
+body.focus .rd-side,body.focus .rd-toc{display:none}
+.rd-side{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;border-right:1.5px solid var(--r-line);padding:16px 14px;scrollbar-width:thin}
+.ed-tabs{display:flex;gap:4px;margin-bottom:14px}
+.ed-tabs button{flex:1;border:2px solid var(--r-ink);border-radius:10px;background:transparent;color:var(--r-ink);font-weight:800;font-size:12.5px;padding:7px 4px;cursor:pointer}
+.ed-tabs button.on{background:var(--r-ink);color:var(--r-bg)}
+.bk{margin-bottom:8px;border-radius:12px}
+.bk-h{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--r-ink);text-align:left;padding:8px;border-radius:10px;cursor:pointer;font:inherit}
+.bk-h:hover{background:color-mix(in srgb,var(--r-ink) 7%,transparent)}
+.bk-h .mini{flex:none;width:30px;height:40px;border-radius:3px 6px 6px 3px;border:2px solid var(--r-ink);background:var(--c);display:grid;place-items:center;font-family:'Unbounded';font-size:9px;font-weight:800;color:var(--on)}
+.bk-h b{font-size:14px;line-height:1.25;display:block}
+.bk-h small{font-size:11.5px;color:var(--r-mut);font-weight:700}
+.bk.open .bk-h{background:color-mix(in srgb,var(--r-ink) 7%,transparent)}
+.chs{display:none;padding:4px 0 8px 18px}
+.bk.open .chs{display:block}
+.ch{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--r-ink);font-size:13.5px;font-weight:600;line-height:1.3}
+.ch:hover{background:color-mix(in srgb,var(--r-ink) 7%,transparent)}
+.ch.cur{background:var(--r-ink);color:var(--r-bg)}
+.ch .pr{flex:none;width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p,0)*1%),color-mix(in srgb,var(--r-ink) 15%,transparent) 0);display:grid;place-items:center}
+.ch .pr::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--r-bg)}
+.ch.read .pr{background:var(--green)}
+.ch.read .pr::after{content:"✓";background:none;color:#fff;font-size:11px;font-weight:900;width:auto;height:auto;line-height:1}
+.ch.cur .pr::after{background:var(--r-ink)}
+.side-sec{margin-top:18px;border-top:1.5px solid var(--r-line);padding-top:12px}
+.side-sec h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--r-mut);margin-bottom:8px}
+.bm{display:flex;gap:6px;align-items:center;font-size:13px;padding:5px 6px;border-radius:8px}
+.bm a{flex:1;color:var(--r-ink);text-decoration:none;font-weight:600;line-height:1.3}
+.bm button{border:0;background:none;cursor:pointer;color:var(--r-mut)}
+.rd-main{min-width:0;padding:34px 40px 120px}
+.rd-col{max-width:var(--r-w);margin:0 auto}
+.rd-tools{position:sticky;top:76px;z-index:5;display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px;pointer-events:none}
+.rd-tools button{pointer-events:auto;border:2px solid var(--r-ink);background:var(--r-bg);color:var(--r-ink);border-radius:999px;font-weight:800;font-size:13px;padding:6px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--r-ink)}
+.rd-tools button.on{background:var(--r-ink);color:var(--r-bg)}
+.rd-meta{font-family:'Manrope';font-size:13px;font-weight:800;color:var(--r-mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.md{font-family:var(--r-font);font-size:var(--r-size);line-height:var(--r-lh);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.md h1{font-family:'Unbounded',sans-serif;font-size:1.65em;line-height:1.15;margin:.2em 0 .7em;letter-spacing:-.02em}
+.md h1.booktitle{font-size:.72em;font-family:'Manrope';color:var(--r-mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 .4em}
+.md h2{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.3em;margin:2em 0 .6em;line-height:1.25;scroll-margin-top:90px}
+.md h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.08em;margin:1.6em 0 .5em;scroll-margin-top:90px}
+.md h4{font-family:'Manrope',sans-serif;font-size:1em;margin:1.4em 0 .4em}
+.md p{margin:0 0 1em}
+.md a{color:var(--r-acc);text-underline-offset:3px}
+.md ul,.md ol{margin:0 0 1em 1.4em}
+.md li{margin:.25em 0}
+.md blockquote{border-left:4px solid var(--r-acc);padding:.3em 0 .3em 1em;margin:1.2em 0;color:var(--r-mut);font-style:italic}
+.md hr{border:0;border-top:1.5px solid var(--r-line);margin:2.5em 0}
+.md code{font-family:'JetBrains Mono',monospace;font-size:.84em;background:var(--r-code);border-radius:5px;padding:.1em .35em}
+.md pre{background:var(--r-code);border:1.5px solid var(--r-line);border-radius:12px;padding:16px 18px;overflow:auto;margin:1.2em 0;line-height:1.55;hyphens:none}
+.md pre code{background:none;padding:0;font-size:.8em;white-space:pre}
+.md img{max-width:100%;height:auto;display:block;margin:1em auto;border-radius:8px;background:#fff}
+.md figure{margin:1.5em 0;text-align:center}
+.md figcaption{font-family:'Manrope';font-size:.75em;color:var(--r-mut);margin-top:.4em}
+.md table{border-collapse:collapse;margin:1em 0;font-size:.88em;display:block;overflow:auto}
+.md th,.md td{border:1px solid var(--r-line);padding:6px 10px;text-align:left}
+.tk-c{color:#8A8478;font-style:italic}.tk-s{color:#1F8A5B}.tk-k{color:#B5341E;font-weight:700}.tk-n{color:#7A4DD8}.tk-f{color:#2350E0}
+body.rd[data-theme="dark"] .tk-s{color:#7FD3A8}body.rd[data-theme="dark"] .tk-k{color:#FF8E7A}body.rd[data-theme="dark"] .tk-n{color:#C3A6FF}body.rd[data-theme="dark"] .tk-f{color:#8FA8FF}
+.attr{margin-top:3em;padding:14px 16px;border:1.5px dashed var(--r-line);border-radius:12px;font-family:'Manrope';font-size:13px;color:var(--r-mut);line-height:1.55}
+.attr a{color:var(--r-acc)}
+.ch-notes{margin-top:2em;font-family:'Manrope'}
+.ch-notes h4{font-size:14px;margin-bottom:8px}
+.ch-notes textarea{width:100%;min-height:110px;border:2px solid var(--r-line);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:transparent;color:var(--r-ink);resize:vertical}
+.ch-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2em;font-family:'Manrope'}
+.ch-nav a{border:2px solid var(--r-ink);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--r-ink);display:flex;flex-direction:column;gap:2px}
+.ch-nav a:hover{background:color-mix(in srgb,var(--r-ink) 6%,transparent)}
+.ch-nav a.nx{text-align:right;background:var(--r-ink);color:var(--r-bg)}
+.ch-nav small{font-weight:800;opacity:.7;font-size:12px}
+.ch-nav b{font-size:15px}
+.rd-toc{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:20px 14px;font-family:'Manrope';font-size:13px;scrollbar-width:thin}
+.rd-toc b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--r-mut);margin-bottom:8px}
+.rd-toc a{display:block;padding:5px 10px;border-left:2.5px solid var(--r-line);color:var(--r-mut);text-decoration:none;font-weight:700;line-height:1.3}
+.rd-toc a.h3{padding-left:20px;font-weight:600;font-size:12.5px}
+.rd-toc a.on{border-color:var(--r-acc);color:var(--r-ink)}
+.rd-bar{position:fixed;left:0;top:0;height:4px;background:var(--r-acc);width:0;z-index:100}
+.lib{max-width:1100px;margin:0 auto;font-family:'Manrope'}
+.lib h1{font-family:'Unbounded';font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin-bottom:10px}
+.lib .sub{color:var(--r-mut);font-size:17px;max-width:720px;margin-bottom:22px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin:16px 0 34px}
+.lb{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--r-ink);cursor:pointer}
+.lb .cv{aspect-ratio:3/4.1;border:2.5px solid var(--r-ink);border-radius:5px 14px 14px 5px;background:var(--c);color:var(--on);padding:16px 14px 14px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:6px 6px 0 var(--r-ink);transition:transform .2s;background-size:cover;background-position:center}
+.lb:hover .cv{transform:translateY(-5px) rotate(-1deg)}
+.lb .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.2);border-right:2px solid var(--r-ink)}
+.lb .cv .t{font-family:'Unbounded';font-weight:800;font-size:17px;line-height:1.15;position:relative}
+.lb .cv .a{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;position:relative;opacity:.85}
+.lb .cv.img .t,.lb .cv.img .a{display:none}
+.lb b{font-size:15px}
+.lb small{color:var(--r-mut);font-weight:700;font-size:12.5px}
+.lb .bar{height:6px;border-radius:999px;background:color-mix(in srgb,var(--r-ink) 12%,transparent);overflow:hidden}
+.lb .bar i{display:block;height:100%;background:var(--green)}
+.lb.stub{opacity:.45;pointer-events:none}
+.lib-note{border:2px solid var(--r-ink);border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.6;margin-bottom:18px;background:color-mix(in srgb,var(--yellow) 25%,transparent)}
+.lib-note a{color:var(--r-acc)}
+.continue{display:flex;gap:16px;align-items:center;border:2.5px solid var(--r-ink);border-radius:20px;padding:16px 20px;margin-bottom:24px;text-decoration:none;color:var(--r-ink);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.continue b{font-family:'Unbounded';font-size:17px;display:block}
+.set-pop{position:fixed;right:20px;top:120px;z-index:60;width:300px;border:2.5px solid var(--r-ink);border-radius:18px;background:var(--r-bg);color:var(--r-ink);box-shadow:6px 6px 0 var(--r-ink);padding:16px;font-family:'Manrope';display:none}
+.set-pop.on{display:block}
+.set-pop h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--r-mut);margin:12px 0 6px}
+.set-pop h4:first-child{margin-top:0}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;border:2px solid var(--r-ink);border-radius:10px;background:transparent;color:var(--r-ink);font-weight:800;font-size:13px;padding:7px 4px;cursor:pointer}
+.seg button.on{background:var(--r-ink);color:var(--r-bg)}
+.set-pop input[type=range]{width:100%;accent-color:var(--r-acc)}
+.loading{font-family:'Manrope';color:var(--r-mut);padding:60px 0;text-align:center;font-weight:700}
+.side-btn{display:none}
+/* книжки-картинки на русском */
+.lb small .ru-tag{display:block;color:var(--r-ink);font-weight:800;margin-bottom:3px}
+.md .ru-by{font-family:'Manrope';font-weight:800;color:var(--r-mut);margin-top:-.4em}
+.md .ru-cover img{max-height:70vh;width:auto;box-shadow:8px 8px 0 var(--r-ink);border:2.5px solid var(--r-ink)}
+.md .ru-intro{border:2.5px solid var(--r-ink);border-radius:18px;padding:4px 20px;background:color-mix(in srgb,var(--yellow) 30%,transparent);margin:1.5em 0}
+.md .ru-epi{text-align:center;font-style:italic;border:none}
+.md .ru-pg{margin:3.2em 0;padding-top:1.4em;border-top:2px dashed color-mix(in srgb,var(--r-ink) 25%,transparent)}
+.md .ru-pg h2{font-family:'Unbounded';font-size:1.25em;margin-top:0}
+.md .ru-img img{width:100%;border:2px solid var(--r-ink);box-shadow:6px 6px 0 color-mix(in srgb,var(--r-ink) 85%,transparent)}
+.md .ru-img figcaption{font-family:'Manrope';font-size:.8em;font-weight:800;color:var(--r-mut)}
+.md .ru-verse{font-size:1.08em;line-height:1.6;padding:6px 0 6px 22px;border-left:5px solid var(--red);margin:1.2em 0;overflow:hidden}
+.md .ru-verse p{margin:.2em 0 .9em}
+.md .ru-hole{float:right;width:86px;height:86px;object-fit:contain;margin:0 0 8px 16px;border:none;background:transparent;border-radius:50%}
+.md .ru-note{font-family:'Manrope';font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:12px;padding:10px 14px}
+.md details.ru-orig,.md details.ru-peek{font-size:.88em;color:var(--r-mut);margin:.6em 0}
+.md details summary{cursor:pointer;font-family:'Manrope';font-weight:800;color:var(--r-acc)}
+.md details.ru-peek summary{font-size:1.05em}
+.md .ru-acts a{display:inline-block;font-family:'Manrope';font-weight:800;text-decoration:none;color:var(--ink,#16140F);background:var(--pink);border:2.5px solid var(--r-ink);border-radius:999px;padding:9px 18px;box-shadow:4px 4px 0 var(--r-ink)}
+.md .ru-acts a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--r-ink)}
+.md .ru-end{text-align:center;border:2.5px solid var(--r-ink);border-radius:20px;padding:10px 20px 4px;background:color-mix(in srgb,var(--green) 16%,transparent);margin-top:3em}
+.md .ru-big{font-family:'Unbounded';font-size:1.6em;margin:.4em 0}
+@media (max-width:1250px){.rd-wrap{grid-template-columns:280px minmax(0,1fr)}.rd-toc{display:none}}
+@media (max-width:900px){
+  .rd-wrap{grid-template-columns:1fr}
+  .rd-side{position:fixed;left:0;top:68px;bottom:0;width:300px;z-index:40;background:var(--r-bg);transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 0 rgba(0,0,0,.1)}
+  body.side-open .rd-side{transform:none}
+  .side-btn{display:inline-block}
+  .rd-main{padding:20px 18px 100px}
+  .ch-nav{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="rd">
+<div class="rd-bar" id="rdBar"></div>
+<nav class="nav" id="nav">
+  <div class="wrap wide">
+    <a href="index.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Дизайн/01</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#program">Курс</a>
+      <a href="career.html">💼 Карьера</a>
+      <a href="studio.html">🎨 Студия</a>
+      <a href="reader.html">📖 Читалка</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  </div>
+</nav>
+<div class="rd-wrap">
+  <aside class="rd-side" id="side" aria-label="Книги и главы"></aside>
+  <main class="rd-main"><div class="rd-col" id="col"></div></main>
+  <aside class="rd-toc" id="toc" aria-label="Содержание главы"></aside>
+</div>
+<div class="set-pop" id="setPop">
+  <h4>Тема</h4><div class="seg" data-set="theme"><button data-v="light">Светлая</button><button data-v="sepia">Сепия</button><button data-v="dark">Тёмная</button></div>
+  <h4>Шрифт</h4><div class="seg" data-set="font"><button data-v="serif">PT Serif</button><button data-v="lora">Lora</button><button data-v="sans">Manrope</button></div>
+  <h4>Размер: <span id="szV"></span></h4><input type="range" id="szIn" min="14" max="26" step="1">
+  <h4>Интерлиньяж: <span id="lhV"></span></h4><input type="range" id="lhIn" min="1.4" max="2.1" step="0.05">
+  <h4>Ширина колонки</h4><div class="seg" data-set="width"><button data-v="n">Узкая</button><button data-v="m">Средняя</button><button data-v="w">Широкая</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="immersion.js"></script>
+<script src="data/ru-books.js?v=1"></script>
+<script src="reader.js?v=9"></script>
+</body>
+</html>

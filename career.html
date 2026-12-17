@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Месяц 2 · Карьерный трек: кейс и портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='30' width='80' height='56' rx='10' fill='%2314A06B'/><rect x='36' y='16' width='28' height='18' rx='5' fill='none' stroke='%2316140F' stroke-width='6'/></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.c-hero{padding:56px 0 40px}
+.c-hero h1{font-size:clamp(38px,5vw,74px);font-weight:800;letter-spacing:-.035em;margin:22px 0 18px;line-height:1.02}
+.c-hero h1 .hl{background:var(--green);color:#fff;padding:0 .14em;border-radius:.14em;border:var(--bw) solid var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+.c-hero .lead{font-size:19px;color:var(--muted);max-width:640px}
+.c-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.c-card{border:var(--bw) solid var(--ink);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow);padding:24px}
+.c-card h3{font-size:20px;margin-bottom:12px}
+.meter{height:20px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--soft);margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .6s}
+.out-list{list-style:none;display:grid;gap:8px;margin-top:10px}
+.out-list li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
+.out-list li::before{content:"✓";color:var(--green);font-weight:900}
+.arts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px}
+.art-row{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
+.art-row:hover{background:var(--soft)}
+.art-row input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--paper)}
+.art-row input:checked{background:var(--green)}
+.art-row input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:14px}
+.art-row small{margin-left:auto;color:var(--muted);font-weight:800;font-size:12px;white-space:nowrap}
+.art-row:has(input:checked) span{text-decoration:line-through;opacity:.6}
+.apps-form{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:8px;margin-bottom:14px}
+.apps-form input,.apps-form select{min-width:0;width:100%;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:var(--paper)}
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 18px}
+.funnel div{border:2px solid var(--ink);border-radius:14px;padding:10px;text-align:center;background:var(--paper)}
+.funnel b{display:block;font-family:var(--display);font-size:26px}
+.funnel span{font-size:12px;font-weight:800;color:var(--muted)}
+.apps-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.apps-table th{background:var(--ink);color:var(--bg);text-align:left;padding:9px 12px;font-size:12.5px}
+.apps-table td{padding:8px 12px;border-top:1px solid var(--soft)}
+.apps-table select{border:2px solid var(--ink);border-radius:8px;padding:4px 6px;font-weight:700;background:var(--bg)}
+.apps-table button{border:0;background:none;cursor:pointer;font-size:16px}
+.apps-empty{color:var(--muted);font-weight:600;padding:16px 4px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:980px){.c-grid,.res-grid{grid-template-columns:1fr}.apps-form{grid-template-columns:repeat(2,minmax(0,1fr))}.arts{grid-template-columns:1fr}.funnel{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.apps-form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="scrollbar" id="scrollbar"></div>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Дизайн/01</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#program">Курс 1</a>
+      <a href="#track">Трек</a>
+      <a href="#artifacts">Кейс</a>
+      <a href="#apps">Отклики</a>
+      <a href="portfolio.html">🧰 Портфолио</a>
+      <a href="studio.html">🎨 Студия</a>
+      <a href="reader.html">📖 Читалка</a>
+    </div>
+    <button class="pill-progress xp-pill" id="xpPill" title="Профиль, уровень и достижения"><span class="ring" id="ring"></span><span id="progressTxt">0/28</span><span class="lvl" id="navLvl">Ур. 1</span><span class="xp-mini"><i id="navXpBar"></i></span><span id="navStreak">🔥1</span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<header class="c-hero">
+  <div class="wrap c-grid">
+    <div>
+      <span class="eyebrow" style="background:var(--green);color:#fff">● Месяц 2 · после курса</span>
+      <h1 data-kk="Курстан &lt;span class=&quot;hl&quot;&gt;алғашқы жұмысқа&lt;/span&gt; дейін">От курса к <span class="hl">первой работе</span></h1>
+      <p class="lead">28 заданий, каждое — шаг к одному сильному кейсу. Исследование с реальными людьми, прототип, два теста, UI-kit, история кейса, портфолио, резюме и система откликов. В конце — всё, что нужно, чтобы устроиться джуном.</p>
+      <div class="hero-cta"><a class="btn btn-blue" id="goNext" href="lesson.html?c=2&d=1">Начать задание 1 →</a><a class="btn btn-yellow" href="portfolio.html">🧰 Конструктор портфолио</a></div>
+      <p class="hero-continue" id="trackInfo"></p>
+    </div>
+    <div class="c-card">
+      <h3>💼 Что будет в конце</h3>
+      <div class="meter"><i id="caseMeter"></i></div>
+      <small style="font-weight:800;color:var(--muted)" id="caseMeterTxt">Кейс готов на 0%</small>
+      <ul class="out-list">
+        <li>Глубокий UX/UI-кейс с исследованием и тестами</li>
+        <li>Второй кейс — айдентика из первого месяца</li>
+        <li>Сайт-портфолио по ссылке</li>
+        <li>Резюме и сопроводительное письмо</li>
+        <li>20+ откликов и отрепетированное собеседование</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section id="track" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker" style="--c:var(--green)">Программа</span><h2>28 заданий трека</h2></div><p>Открывай по порядку: каждое задание опирается на результат предыдущего. Практикумы в конце недели собирают части кейса.</p></div>
+    <div id="calendar"></div>
+  </div>
+</section>
+
+<section id="artifacts" style="border-top:var(--bw) solid var(--ink);background:color-mix(in srgb,var(--teal) 9%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker" style="--c:var(--teal)">Трекер кейса</span><h2>Артефакты кейса</h2></div><p>Отмечай готовые материалы. Когда закрыты все — кейс полностью собран и готов к портфолио.</p></div>
+    <div class="c-card"><div class="arts" id="arts"></div></div>
+  </div>
+</section>
+
+<section id="apps" style="border-top:var(--bw) solid var(--ink)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker" style="--c:var(--blue)">Поиск работы</span><h2>Трекер откликов</h2></div><p>Поиск работы — тоже проект. Записывай каждый отклик и смотри, где узкое место воронки.</p></div>
+    <div class="c-card">
+      <form class="apps-form" id="appsForm">
+        <input id="aCo" placeholder="Компания" required maxlength="60">
+        <input id="aRole" placeholder="Вакансия" maxlength="60" value="Junior UX/UI-дизайнер">
+        <input id="aLink" placeholder="Ссылка (необязательно)" maxlength="300">
+        <button class="btn btn-blue sm" type="submit">＋ Отклик</button>
+      </form>
+      <div class="funnel" id="funnel"></div>
+      <div style="overflow:auto"><table class="apps-table" id="appsTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="resources" style="border-top:var(--bw) solid var(--ink);background:color-mix(in srgb,var(--yellow) 10%,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker" style="--c:var(--orange)">Шпаргалки</span><h2>Главное о найме</h2></div></div>
+    <div class="res-grid">
+      <div class="c-card"><h3>📂 Портфолио</h3><ul class="out-list"><li>2 сильных кейса лучше 8 слабых</li><li>Обложка: обещание + цифра + экраны</li><li>Каждый блок начинается с вывода</li><li>Проверка на телефоне и в инкогнито</li></ul></div>
+      <div class="c-card"><h3>📄 Отклик</h3><ul class="out-list"><li>Резюме на 1 страницу, ссылки кликабельны</li><li>Письмо 5–7 предложений под вакансию</li><li>Ссылка на самый подходящий кейс</li><li>5 адресных откликов в день</li></ul></div>
+      <div class="c-card"><h3>🎤 Собеседование</h3><ul class="out-list"><li>Рассказ о кейсе за 5 минут</li><li>Решения через пользователей и данные</li><li>Честно о том, что сделал бы иначе</li><li>Свои вопросы о процессе и наставнике</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot" style="background:var(--green)">
+  <div class="wrap">
+    <div class="big">Кейс.<br>Портфолио.<br>Оффер.</div>
+    <div class="row"><span>Месяц 2 · Карьерный трек</span><a class="next" href="portfolio.html" style="text-decoration:none">→ Открыть конструктор портфолио</a></div>
+  </div>
+</footer>
+
+<dialog class="dlg" id="profDlg" aria-label="Профиль"><button class="dlg-x" data-close aria-label="Закрыть">✕</button><div class="prof" id="profIn"></div></dialog>
+<button class="btn btn-yellow focus-fab" id="focusFab" title="Таймер фокуса"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Фокус</span></button>
+<div class="focus-panel" id="focusPanel">
+  <h4>🧘 Фокус-сессия</h4>
+  <p>Одно задание трека — одна фокус-сессия.</p>
+  <div class="focus-time" id="focusTime">25:00</div>
+  <div class="chips" id="focusMins"><button class="chip" data-min="15">15</button><button class="chip on" data-min="25">25</button><button class="chip" data-min="50">50</button></div>
+  <div class="acts"><button class="btn sm btn-blue" id="focusStart">▶ Старт</button><button class="btn sm" id="focusReset">↺</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/course2.js"></script>
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/lessons-kk.js"></script>
+<script src="immersion.js"></script>
+<script src="career.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок · Курс дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Roboto+Slab:wght@400;700&family=Caveat:wght@500;700&family=Lora:wght@400;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='32' cy='36' r='26' fill='%23E8432E'/><rect x='46' y='44' width='46' height='46' fill='%232350E0'/><polygon points='14,92 34,56 54,92' fill='%23FFC21A'/></svg>">
+</head>
+<body class="lesson-page">
+<div class="scrollbar" id="scrollbar"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap wide">
+    <a href="index.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Дизайн/01</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#program">Программа</a>
+      <a href="career.html">💼 Карьера</a>
+      <a href="portfolio.html">Портфолио</a>
+      <a href="studio.html">🎨 Студия</a>
+      <a href="reader.html">📖 Читалка</a>
+      <a href="index.html#games">Игры</a>
+      <a href="index.html#books">Книги</a>
+      <a href="index.html#people">Люди</a>
+      <a href="index.html#tools">Инструменты</a>
+      <a href="index.html#quiz">Тест</a>
+    </div>
+    <button class="pill-progress xp-pill" id="xpPill" title="Профиль, уровень и достижения"><span class="ring" id="ring"></span><span id="progressTxt">0/28</span><span class="lvl" id="navLvl">Ур. 1</span><span class="xp-mini"><i id="navXpBar"></i></span><span id="navStreak">🔥1</span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<div class="reader">
+  <aside class="course-map" id="courseMap" aria-label="Карта курса"></aside>
+  <main class="lesson-main" id="lessonMain"></main>
+  <aside class="toc" id="toc" aria-label="Оглавление урока"></aside>
+</div>
+
+<dialog class="dlg" id="profDlg" aria-label="Профиль"><button class="dlg-x" data-close aria-label="Закрыть">✕</button><div class="prof" id="profIn"></div></dialog>
+
+<button class="btn btn-yellow focus-fab" id="focusFab" title="Таймер фокуса"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Фокус</span></button>
+<div class="focus-panel" id="focusPanel">
+  <h4>🧘 Фокус-сессия</h4>
+  <p>Убери телефон, читай урок и делай практику без отвлечений до сигнала.</p>
+  <div class="focus-time" id="focusTime">25:00</div>
+  <div class="chips" id="focusMins"><button class="chip" data-min="15">15</button><button class="chip on" data-min="25">25</button><button class="chip" data-min="50">50</button></div>
+  <div class="acts"><button class="btn sm btn-blue" id="focusStart">▶ Старт</button><button class="btn sm" id="focusReset">↺</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/course.js"></script>
+<script src="data/w1.js"></script>
+<script src="data/w2.js"></script>
+<script src="data/w3.js"></script>
+<script src="data/w4.js"></script>
+<script src="data/course2.js"></script>
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/lessons-kk.js"></script>
+<script src="figs.js"></script>
+<script src="figs2.js"></script>
+<script src="widgets.js"></script>
+<script src="immersion.js"></script>
+<script src="books.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

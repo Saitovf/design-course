@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой курс · Дизайн/01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='32' cy='36' r='26' fill='%23E8432E'/><rect x='46' y='44' width='46' height='46' fill='%232350E0'/><polygon points='14,92 34,56 54,92' fill='%23FFC21A'/></svg>">
+<style>
+.my{padding:40px 0 100px}
+.hero-my{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:stretch}
+.card{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.hi h1{font-size:clamp(30px,4vw,48px);margin:14px 0 10px}
+.hi .pt{font-size:18px;color:var(--muted);font-weight:700}
+.hi .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{display:grid;gap:14px;background:var(--yellow)}
+.ring-big{--p:0;width:120px;height:120px;border-radius:50%;border:var(--bw) solid var(--ink);background:conic-gradient(var(--green) calc(var(--p)*1%),var(--paper) 0);display:grid;place-items:center}
+.ring-big b{width:84px;height:84px;border-radius:50%;background:var(--yellow);border:var(--bw) solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:22px}
+.stat-row{display:flex;gap:18px;align-items:center}
+.stat small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.stat .big{font-family:var(--display);font-size:24px;line-height:1.1}
+.sub-chip{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--paper);font-weight:800;font-size:14px}
+.sub-chip.warn{background:var(--red);color:#fff}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.notes .card h3{font-size:18px;margin-bottom:10px}
+.notes .card p{white-space:pre-wrap}
+.msg-card{background:color-mix(in srgb,var(--pink) 22%,var(--paper))}
+.goal-card{background:color-mix(in srgb,var(--teal) 16%,var(--paper))}
+h2.sec{font-size:30px;margin:56px 0 8px}
+.sec-sub{color:var(--muted);margin-bottom:22px}
+.wk{margin:26px 0 10px;font-family:var(--display);font-size:16px;display:flex;align-items:center;gap:10px}
+.wk span{font-family:var(--text);font-weight:700;color:var(--muted);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.it{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:18px;padding:16px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;position:relative}
+.it:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.it .ic{font-size:28px;line-height:1;flex:none}
+.it b{display:block;font-size:15px;line-height:1.3}
+.it small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:6px}
+.it .tag{position:absolute;right:10px;top:-12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:var(--paper)}
+.it.done{background:color-mix(in srgb,var(--green) 16%,var(--paper))}
+.it.done .tag{background:var(--green);color:#fff}
+.it.today{background:var(--yellow)}
+.it.today .tag{background:var(--ink);color:var(--yellow)}
+.it.late .tag{background:var(--red);color:#fff}
+.it.c2 .ic::after{content:"💼";font-size:13px;margin-left:2px}
+.tasks{display:grid;gap:12px;max-width:760px}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:700}
+.task input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
+.task.done{background:color-mix(in srgb,var(--green) 16%,var(--paper));text-decoration:line-through;text-decoration-thickness:2px}
+.pw-form{display:grid;gap:12px;max-width:420px}
+.pw-form input{border:var(--bw) solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--paper);font-size:16px}
+.pw-msg{font-weight:800}
+.empty{color:var(--muted);font-weight:700}
+@media (max-width:860px){.hero-my,.notes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.my .card{padding:20px}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Дизайн/01</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#program">Программа</a>
+      <a href="career.html">💼 Карьера</a>
+      <a href="studio.html">🎨 Студия</a>
+      <a href="reader.html">📖 Читалка</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<main class="wrap my">
+  <section class="hero-my" style="padding:0">
+    <div class="card hi">
+      <span class="eyebrow" id="planTitle">🎯 Мой курс</span>
+      <h1><span>Привет</span>, <span id="hiName" data-noi18n></span>!</h1>
+      <p class="pt"><span>Твой индивидуальный курс</span>: <span id="planCount" data-noi18n></span></p>
+      <div class="actions"><a class="btn btn-blue" id="nextBtn" href="index.html">Продолжить →</a><span class="sub-chip" id="subChip"></span></div>
+    </div>
+    <div class="card stat">
+      <div class="stat-row"><div class="ring-big" id="ring"><b id="pct">0%</b></div><div><small>Прогресс</small><div class="big" id="doneTxt" data-noi18n>0 / 0</div><small id="nextTitle" style="text-transform:none;letter-spacing:0;font-size:14px;display:block;margin-top:6px" data-noi18n></small></div></div>
+    </div>
+  </section>
+
+  <div class="notes" id="notes"></div>
+
+  <h2 class="sec">Расписание</h2>
+  <p class="sec-sub" id="schedSub"></p>
+  <div id="sched"></div>
+
+  <div id="tasksWrap" hidden>
+    <h2 class="sec">Дополнительные задания</h2>
+    <p class="sec-sub">Отмечай, что сделано — преподаватель видит твой прогресс.</p>
+    <div class="tasks" id="tasks"></div>
+  </div>
+
+  <h2 class="sec" id="password">Сменить пароль</h2>
+  <form class="pw-form" id="pwForm">
+    <input type="password" id="pwOld" autocomplete="current-password" placeholder="Старый пароль" required>
+    <input type="password" id="pwNew" autocomplete="new-password" placeholder="Новый пароль" minlength="8" required>
+    <button class="btn sm" type="submit" style="justify-self:start">Сохранить</button>
+    <div class="pw-msg" id="pwMsg" role="status"></div>
+  </form>
+</main>
+
+<script src="data/course.js"></script>
+<script src="data/w1.js"></script>
+<script src="data/w2.js"></script>
+<script src="data/w3.js"></script>
+<script src="data/w4.js"></script>
+<script src="data/course2.js"></script>
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/lessons-kk.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+const me = (window.D01 && D01.me) || (window.__D01 && __D01.me);
+if (!me) return;
+const plan = me.plan || { c1:[], c2:[], tasks:[] };
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+const s1 = read('design-course-1').lessons || {}, s2 = read('design-course-2').lessons || {};
+const MK = 'design-mycourse', my = read(MK); my.tasks = my.tasks || {};
+const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дня' : 'дней';
+
+/* список уроков плана: сначала курс, потом карьерный трек */
+const items = [
+  ...(plan.c1 || []).map(d => COURSE.lessons.find(l => l.d === d)).filter(Boolean).map(l => ({ l, c:1, done:!!s1[l.d], href:`lesson.html?d=${l.d}`, lbl:`День ${l.d}` })),
+  ...(plan.c2 || []).map(d => COURSE2.lessons.find(l => l.d === d)).filter(Boolean).map(l => ({ l, c:2, done:!!s2[l.d], href:`lesson.html?c=2&d=${l.d}`, lbl:`Задание ${l.d}` })),
+];
+const start = new Date((plan.start || new Date().toISOString().slice(0, 10)) + 'T00:00:00');
+const per = Math.max(1, Math.min(7, plan.perWeek || 5));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+items.forEach((x, i) => { x.date = new Date(start); x.date.setDate(start.getDate() + Math.floor(i / per) * 7 + Math.round((i % per) * 7 / per)); });
+const fmt = d => d.toLocaleDateString('ru-RU', { day:'numeric', month:'short', weekday:'short' });
+
+/* шапка */
+$('#hiName').textContent = me.name;
+if (plan.title && plan.title !== 'Мой курс') { $('#planTitle').textContent = '🎯 ' + plan.title; $('#planTitle').dataset.noi18n = ''; }
+const tasks = plan.tasks || [], tDone = tasks.filter(t => my.tasks[t.id]).length;
+const total = items.length + tasks.length, done = items.filter(x => x.done).length + tDone;
+const pl = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? b : c;
+$('#planCount').removeAttribute('data-noi18n');
+$('#planCount').innerHTML = `<span>${items.length} ${pl(items.length, 'урок', 'урока', 'уроков')}</span> · <span>${per} в неделю</span>` + (tasks.length ? ` · <span>+${tasks.length} ${pl(tasks.length, 'задание', 'задания', 'заданий')}</span>` : '');
+const pct = total ? Math.round(done / total * 100) : 0;
+$('#ring').style.setProperty('--p', pct); $('#pct').textContent = pct + '%';
+$('#doneTxt').textContent = `${done} / ${total}`;
+const next = items.find(x => !x.done);
+if (next) { $('#nextBtn').href = next.href; $('#nextTitle').textContent = `→ ${next.lbl}. ${next.l.title}`; }
+else if (items.length) { $('#nextBtn').textContent = '🎉 Всё пройдено!'; $('#nextBtn').href = 'index.html'; }
+else $('#nextBtn').style.display = 'none';
+const chip = $('#subChip');
+if (me.daysLeft == null) chip.innerHTML = '∞ <span>Администратор</span>';
+else { chip.innerHTML = `⏳ <span>Осталось ${me.daysLeft} ${plural(me.daysLeft)}</span> · <span>Подписка до</span> <span data-noi18n>${new Date(me.expires).toLocaleDateString('ru-RU')}</span>`; chip.classList.toggle('warn', me.daysLeft <= 3); }
+
+/* сообщение и цель */
+const notes = [];
+if (plan.msg) notes.push(`<div class="card msg-card"><h3>💬 Сообщение от преподавателя</h3><p data-noi18n>${esc(plan.msg)}</p></div>`);
+if (plan.goal) notes.push(`<div class="card goal-card"><h3>🏁 Цель</h3><p data-noi18n>${esc(plan.goal)}</p></div>`);
+$('#notes').innerHTML = notes.join('');
+if (notes.length === 1) $('#notes').style.gridTemplateColumns = '1fr';
+
+/* расписание по неделям */
+$('#schedSub').innerHTML = items.length ? `<span>Дата старта</span>: <span data-noi18n>${start.toLocaleDateString('ru-RU')}</span> · <span data-noi18n>${per}</span> <span>Уроков в неделю</span>` : '';
+let html = '', wkOpen = -1;
+items.forEach((x, i) => {
+  const wk = Math.floor(i / per);
+  if (wk !== wkOpen) {
+    if (wkOpen >= 0) html += '</div>';
+    const a = items[i].date, b = items[Math.min(items.length - 1, i + per - 1)].date;
+    html += `<div class="wk"><span>Неделя ${wk + 1}</span> <span data-noi18n>${a.toLocaleDateString('ru-RU', { day:'numeric', month:'short' })} — ${b.toLocaleDateString('ru-RU', { day:'numeric', month:'short' })}</span></div><div class="items">`;
+    wkOpen = wk;
+  }
+  const isToday = !x.done && +x.date === +today, late = !x.done && x.date < today;
+  const cls = x.done ? 'done' : isToday ? 'today' : late ? 'late' : '';
+  const tag = x.done ? '✓ Пройдено' : isToday ? 'Сегодня' : late ? 'просрочено' : '';
+  html += `<a class="it ${cls}${x.c === 2 ? ' c2' : ''}" href="${x.href}">${tag ? `<span class="tag">${tag}</span>` : ''}<span class="ic">${x.l.icon || '📘'}</span><span><small style="margin:0 0 4px"><span>${x.lbl}</span> · <span data-noi18n>${fmt(x.date)}</span></small><b data-noi18n>${esc(x.l.title)}</b><small data-noi18n>⏱ ${esc(x.l.time || '')}</small></span></a>`;
+});
+if (items.length) html += '</div>'; else html = '<p class="empty">Преподаватель ещё не добавил уроки в твой курс.</p>';
+$('#sched').innerHTML = html;
+
+/* доп. задания */
+if (tasks.length) {
+  $('#tasksWrap').hidden = false;
+  const draw = () => { $('#tasks').innerHTML = tasks.map(t => `<label class="task${my.tasks[t.id] ? ' done' : ''}"><input type="checkbox" data-t="${esc(t.id)}" ${my.tasks[t.id] ? 'checked' : ''}><span data-noi18n>${esc(t.t)}</span></label>`).join(''); };
+  draw();
+  $('#tasks').addEventListener('change', e => {
+    const id = e.target.dataset.t; if (!id) return;
+    my.tasks[id] = e.target.checked; localStorage.setItem(MK, JSON.stringify(my)); draw();
+    if (window.D01) D01.push();
+  });
+}
+
+/* смена пароля */
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('#pwMsg'), say = (t, ok) => { m.innerHTML = ''; const s = document.createElement('span'); s.textContent = t; m.appendChild(s); m.style.color = ok ? 'var(--green)' : 'var(--red)'; if (window.I18N) I18N.apply(m); };
+  if ($('#pwNew').value.length < 8) return say('Минимум 8 символов');
+  const r = await fetch('/api/password', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ old:$('#pwOld').value, new:$('#pwNew').value }) });
+  if (r.ok) { say('Пароль изменён', true); e.target.reset(); } else say(r.status === 403 ? 'Неверный логин или пароль' : 'Нет связи с сервером');
+});
+$('#menuBtn').addEventListener('click', () => $('#nav').classList.toggle('open'));
+})();
+</script>
+</body>
+</html>

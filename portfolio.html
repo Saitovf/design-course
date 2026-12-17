@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор портфолио · Курс дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='12' y='12' width='76' height='76' rx='14' fill='%232350E0'/><rect x='24' y='26' width='52' height='30' rx='6' fill='%23FFC21A'/><rect x='24' y='62' width='30' height='8' rx='4' fill='%23fff'/></svg>">
+<style>
+body.pf{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--bg)}
+.pf-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:var(--bw) solid var(--ink);background:var(--paper)}
+.pf-top .logo{margin-right:8px}
+.pf-top h1{font-size:16px;margin-right:auto}
+.pf-top .btn{padding:9px 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.pf-main{display:grid;grid-template-columns:460px minmax(0,1fr);min-height:0}
+.pf-ed{overflow-y:auto;border-right:var(--bw) solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.pf-tabs{display:flex;gap:4px;padding:10px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:2px solid var(--soft)}
+.pf-tabs button{flex:1;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:800;font-size:13px;padding:8px 4px;cursor:pointer}
+.pf-tabs button.on{background:var(--ink);color:var(--bg)}
+.pf-tabs .sc{display:block;font-size:11px;opacity:.7}
+.pf-body{padding:14px 16px 40px}
+.fld{display:grid;gap:5px;margin-bottom:12px}
+.fld > span{font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.fld > span small{font-weight:700;color:var(--muted)}
+.fld input,.fld textarea,.fld select{border:2px solid var(--ink);border-radius:10px;padding:9px 11px;font:inherit;font-size:14.5px;background:var(--paper);width:100%}
+.fld textarea{resize:vertical;min-height:84px;line-height:1.5}
+.fld .hint{font-size:12.5px;color:var(--muted);line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grp{border:2px solid var(--ink);border-radius:16px;background:var(--paper);padding:14px;margin-bottom:14px}
+.grp > h3{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.img-drop{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.img-drop img{width:110px;height:76px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.img-drop .ph{width:110px;height:76px;border:2px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font-size:26px;color:var(--muted)}
+.btn.xs{padding:6px 11px;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}
+.case-list{display:grid;gap:8px;margin-bottom:14px}
+.case-it{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:8px;background:var(--paper);cursor:pointer}
+.case-it.on{background:color-mix(in srgb,var(--yellow) 40%,var(--paper))}
+.case-it .cv{width:60px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--soft) center/cover}
+.case-it b{font-size:14px;display:block}
+.case-it small{font-size:12px;color:var(--muted);font-weight:700}
+.case-it .acts{display:flex;gap:2px}
+.case-it .acts button{border:0;background:none;cursor:pointer;font-size:15px;padding:3px}
+.gal{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.gal-it{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center}
+.gal-it img{width:90px;height:62px;object-fit:cover;border:2px solid var(--ink);border-radius:8px}
+.gal-it input{border:2px solid var(--ink);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;width:100%}
+.gal-it button{border:0;background:none;cursor:pointer;font-size:15px}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme{border:2px solid var(--ink);border-radius:14px;padding:10px;cursor:pointer;text-align:left;font:inherit;background:var(--paper)}
+.theme.on{outline:3px solid var(--blue);outline-offset:2px}
+.theme i{display:block;height:56px;border-radius:8px;border:2px solid var(--ink);margin-bottom:6px}
+.theme b{font-size:13px}
+.accs{display:flex;gap:6px;flex-wrap:wrap}
+.accs button{width:34px;height:34px;border-radius:10px;border:2px solid var(--ink);cursor:pointer}
+.accs button.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.score-big{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.score-ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sc-c,var(--green)) calc(var(--p)*1%),var(--soft) 0);border:var(--bw) solid var(--ink)}
+.score-ring b{width:70px;height:70px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--display);font-size:20px;border:2px solid var(--ink)}
+.chk-it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--soft);font-size:14px}
+.chk-it .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid var(--ink)}
+.chk-it.ok .ic{background:var(--green);color:#fff}
+.chk-it.no .ic{background:var(--paper)}
+.chk-it small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.pf-prev{display:flex;flex-direction:column;min-width:0;background:#3A3732}
+.prev-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--ink);color:#D8D1C3;font-size:13px;font-weight:700}
+.prev-bar .chip{background:transparent;color:#D8D1C3;border-color:#5E5A52;padding:4px 12px;font-size:12.5px}
+.prev-bar .chip.on{background:var(--bg);color:var(--ink)}
+.prev-wrap{flex:1;display:flex;justify-content:center;overflow:auto;padding:16px}
+#prev{width:100%;height:100%;border:0;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.prev-wrap.mobile #prev{width:390px;max-width:100%}
+.note-ex{background:var(--yellow);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+@media (max-width:980px){
+  body.pf{overflow:auto;height:auto;display:block}
+  .pf-main{display:block}
+  .pf-ed{border-right:0;border-bottom:var(--bw) solid var(--ink)}
+  .pf-prev{height:85vh}
+}
+</style>
+</head>
+<body class="pf">
+<header class="pf-top">
+  <a href="career.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span></a>
+  <h1>🧰 Конструктор портфолио</h1>
+  <button class="btn" id="bSample" title="Заполнить примером, чтобы увидеть результат">✨ Пример</button>
+  <button class="btn" id="bPrint" title="Сохранить как PDF через печать">🖨 PDF</button>
+  <button class="btn btn-blue" id="bExport" title="Скачать готовый сайт одним файлом">⬇ Скачать сайт</button>
+  <button class="btn" id="bReset" title="Очистить всё">↺</button>
+</header>
+<div class="pf-main">
+  <aside class="pf-ed">
+    <div class="pf-tabs" id="tabs">
+      <button data-tab="profile" class="on">👤 Профиль</button>
+      <button data-tab="cases">📂 Кейсы</button>
+      <button data-tab="style">🎨 Вид</button>
+      <button data-tab="check">✅ Проверка<span class="sc" id="tabScore">0%</span></button>
+    </div>
+    <div class="pf-body" id="ed"></div>
+  </aside>
+  <section class="pf-prev">
+    <div class="prev-bar"><span>Предпросмотр</span><button class="chip on" data-dev="desk">🖥 Компьютер</button><button class="chip" data-dev="mobile">📱 Телефон</button><span style="margin-left:auto;opacity:.7">Сохраняется автоматически в этом браузере</span></div>
+    <div class="prev-wrap" id="prevWrap"><iframe id="prev" title="Предпросмотр портфолио"></iframe></div>
+  </section>
+</div>
+<input type="file" id="fileIn" accept="image/*" hidden>
+<input type="file" id="fileMulti" accept="image/*" multiple hidden>
+<dialog class="dlg" id="galDlg" aria-label="Галерея Студии"><button class="dlg-x" data-close aria-label="Закрыть">✕</button><div class="prof"><h2 style="font-size:24px;margin-bottom:14px">Работы из галереи Студии</h2><div id="galPick" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="figs.js"></script>
+<script src="figs2.js"></script>
+<script src="immersion.js"></script>
+<script src="portfolio.js"></script>
+</body>
+</html>

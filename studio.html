@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Студия · Курс дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Roboto+Slab:wght@400;700&family=Caveat:wght@500;700&family=Lora:wght@400;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='32' cy='36' r='26' fill='%23FF77B0'/><rect x='46' y='44' width='46' height='46' fill='%232350E0'/><polygon points='14,92 34,56 54,92' fill='%23FFC21A'/></svg>">
+</head>
+<body class="studio-app">
+
+<!-- ============ ВЕРХНЯЯ ПАНЕЛЬ ============ -->
+<header class="s-top">
+  <a class="s-logo" href="index.html" title="Вернуться к курсу"><span class="logo-mark"><i></i><i></i><i></i></span><b>Студия</b></a>
+  <div class="s-group">
+    <button class="sbtn" data-act="new" title="Новый холст (Ctrl+Alt+N)">＋ Новый</button>
+    <button class="sbtn" data-act="import" title="Вставить картинку как слой">🖼 Картинка</button>
+    <button class="sbtn" data-act="export" title="Скачать PNG">⬇ PNG</button>
+    <button class="sbtn" data-act="exportjpg" title="Скачать JPG">JPG</button>
+    <button class="sbtn accent" data-act="gallery" title="Сохранить в галерею курса">🖼 В галерею</button>
+  </div>
+  <div class="s-group">
+    <button class="sbtn icon" data-act="undo" title="Отменить (Ctrl+Z)">↶</button>
+    <button class="sbtn icon" data-act="redo" title="Повторить (Ctrl+Y)">↷</button>
+  </div>
+  <div class="s-group">
+    <label class="sel" title="Симметрия">🦋
+      <select id="symSel">
+        <option value="none">Без симметрии</option>
+        <option value="v">Зеркало ↔</option>
+        <option value="h">Зеркало ↕</option>
+        <option value="vh">Четыре стороны</option>
+        <option value="radial">Радиальная</option>
+        <option value="kaleido">Калейдоскоп</option>
+      </select>
+    </label>
+    <label class="sel" title="Число лучей" id="symNWrap">✳ <input type="number" id="symN" min="2" max="24" value="6"></label>
+  </div>
+  <div class="s-group" id="guideBtns">
+    <button class="sbtn tog" data-guide="thirds" title="Правило третей">⊞ Трети</button>
+    <button class="sbtn tog" data-guide="golden" title="Золотое сечение">φ</button>
+    <button class="sbtn tog" data-guide="cols" title="12 колонок">▥ 12</button>
+    <button class="sbtn tog" data-guide="grid" title="Сетка 8 px">▦ 8px</button>
+    <button class="sbtn tog" data-guide="center" title="Центр и диагонали">✛</button>
+    <button class="sbtn tog" data-guide="safe" title="Безопасная зона 5%">▢ Поля</button>
+  </div>
+  <div class="s-group">
+    <button class="sbtn tog" data-view="gray" title="Проверка в ч/б">◐ Ч/Б</button>
+    <button class="sbtn tog" data-view="flip" title="Отразить вид — свежий взгляд на композицию">⇋ Отразить</button>
+    <button class="sbtn tog" data-view="blur" title="Тест «прищурься»">👓 Прищур</button>
+  </div>
+  <div class="s-group s-zoom">
+    <button class="sbtn icon" data-act="zoomout" title="Уменьшить (−)">−</button>
+    <button class="sbtn" data-act="fit" id="zoomVal" title="Вписать (0)">100%</button>
+    <button class="sbtn icon" data-act="zoomin" title="Увеличить (+)">+</button>
+  </div>
+  <button class="sbtn icon s-panels-btn" id="panelsBtn" title="Панели">☰</button>
+</header>
+
+<!-- ============ ИНСТРУМЕНТЫ ============ -->
+<nav class="s-tools" id="tools" aria-label="Инструменты">
+  <button class="tool on" data-tool="pen" title="Кисть (B)">🖌<small>кисть</small></button>
+  <button class="tool" data-tool="pencil" title="Карандаш (P)">✏️<small>карандаш</small></button>
+  <button class="tool" data-tool="marker" title="Маркер (M)">🖍<small>маркер</small></button>
+  <button class="tool" data-tool="soft" title="Мягкая кисть (S)">☁️<small>мягкая</small></button>
+  <button class="tool" data-tool="air" title="Аэрограф (A)">💨<small>аэрограф</small></button>
+  <button class="tool" data-tool="callig" title="Каллиграфия (C)">🖋<small>перо</small></button>
+  <button class="tool" data-tool="eraser" title="Ластик (E)">🧽<small>ластик</small></button>
+  <i class="sep"></i>
+  <button class="tool" data-tool="fill" title="Заливка (G)">🪣<small>заливка</small></button>
+  <button class="tool" data-tool="picker" title="Пипетка (I)">💧<small>пипетка</small></button>
+  <i class="sep"></i>
+  <button class="tool" data-tool="line" title="Линия (L), Shift — 45°">╱<small>линия</small></button>
+  <button class="tool" data-tool="rect" title="Прямоугольник (R), Shift — квадрат">▭<small>прямоуг.</small></button>
+  <button class="tool" data-tool="ellipse" title="Эллипс (O), Shift — круг">◯<small>эллипс</small></button>
+  <button class="tool" data-tool="tri" title="Треугольник">△<small>треуг.</small></button>
+  <button class="tool" data-tool="star" title="Звезда">☆<small>звезда</small></button>
+  <button class="tool" data-tool="arrow" title="Стрелка">➜<small>стрелка</small></button>
+  <i class="sep"></i>
+  <button class="tool" data-tool="text" title="Текст (T)">Т<small>текст</small></button>
+  <button class="tool" data-tool="move" title="Перемещение слоя (V)">✥<small>двигать</small></button>
+  <button class="tool" data-tool="hand" title="Рука (H или пробел)">✋<small>рука</small></button>
+</nav>
+
+<!-- ============ ХОЛСТ ============ -->
+<main class="s-stage" id="stage">
+  <canvas id="view"></canvas>
+  <canvas id="over"></canvas>
+  <div class="textbox" id="textbox" hidden>
+    <textarea id="textIn" placeholder="Текст…" rows="2"></textarea>
+    <div class="tb-row">
+      <select id="textFont">
+        <option value="Unbounded">Unbounded</option><option value="Manrope">Manrope</option><option value="Montserrat">Montserrat</option>
+        <option value="PT Serif">PT Serif</option><option value="Playfair Display">Playfair Display</option><option value="Lora">Lora</option>
+        <option value="Roboto Slab">Roboto Slab</option><option value="JetBrains Mono">JetBrains Mono</option><option value="Caveat">Caveat</option>
+      </select>
+      <input type="number" id="textSize" value="72" min="8" max="600" title="Кегль, px">
+      <select id="textWeight"><option value="400">Обычный</option><option value="700" selected>Жирный</option><option value="800">Чёрный</option></select>
+      <select id="textAlign"><option value="left">⟸</option><option value="center">≡</option><option value="right">⟹</option></select>
+    </div>
+    <div class="tb-row"><button class="sbtn accent" id="textOk">✓ Поставить</button><button class="sbtn" id="textCancel">Отмена</button><small>Ctrl+Enter</small></div>
+  </div>
+  <div class="s-hint" id="hint"></div>
+</main>
+
+<!-- ============ ПАНЕЛИ ============ -->
+<aside class="s-panels" id="panels">
+  <section class="pnl">
+    <h4>🎨 Цвет</h4>
+    <div class="cp">
+      <canvas id="svBox" width="240" height="150"></canvas>
+      <canvas id="hueBar" width="240" height="16"></canvas>
+      <div class="cp-row">
+        <span class="cp-sw" id="swCur" title="Текущий"></span><span class="cp-sw prev" id="swPrev" title="Предыдущий (X)"></span>
+        <input type="text" id="hexIn" maxlength="7" value="#16140F">
+        <label class="cp-a">α <input type="range" id="alphaIn" min="5" max="100" value="100"></label>
+      </div>
+      <div class="cp-contrast" id="cpContrast"></div>
+      <div class="cp-tabs" id="palTabs"><button class="on" data-pal="course">Курс</button><button data-pal="harmony">Гармонии</button><button data-pal="gen">Генератор</button><button data-pal="recent">Недавние</button></div>
+      <div class="cp-pal" id="palBox"></div>
+    </div>
+  </section>
+
+  <section class="pnl">
+    <h4>🖌 Кисть <span class="pnl-tool" id="toolName">Кисть</span></h4>
+    <label class="rng">Размер <input type="range" id="sizeIn" min="1" max="300" value="14"><b id="sizeV">14</b></label>
+    <label class="rng">Непрозрачность <input type="range" id="opIn" min="5" max="100" value="100"><b id="opV">100%</b></label>
+    <label class="rng">Стабилизатор <input type="range" id="stabIn" min="0" max="90" value="35"><b id="stabV">35</b></label>
+    <label class="rng" id="tolWrap">Допуск заливки <input type="range" id="tolIn" min="0" max="120" value="32"><b id="tolV">32</b></label>
+    <div class="pnl-row"><button class="sbtn tog" id="fillTog" title="Фигуры с заливкой">◼ Заливка фигур</button><button class="sbtn tog on" id="pressTog" title="Нажим стилуса">✍ Нажим</button></div>
+  </section>
+
+  <section class="pnl pnl-layers">
+    <h4>🗂 Слои</h4>
+    <div class="ly-list" id="lyList"></div>
+    <div class="ly-props" id="lyProps">
+      <label class="rng">Прозрачность <input type="range" id="lyOp" min="0" max="100" value="100"><b id="lyOpV">100%</b></label>
+      <label class="sel full">Режим
+        <select id="lyBlend">
+          <option value="source-over">Обычный</option><option value="multiply">Умножение</option><option value="screen">Экран</option><option value="overlay">Перекрытие</option>
+          <option value="darken">Затемнение</option><option value="lighten">Осветление</option><option value="color-dodge">Осветление основы</option><option value="color-burn">Затемнение основы</option>
+          <option value="hard-light">Жёсткий свет</option><option value="soft-light">Мягкий свет</option><option value="difference">Разница</option>
+          <option value="hue">Тон</option><option value="saturation">Насыщенность</option><option value="color">Цветность</option><option value="luminosity">Яркость</option>
+        </select>
+      </label>
+    </div>
+    <div class="ly-acts">
+      <button class="sbtn icon" data-ly="add" title="Новый слой">＋</button>
+      <button class="sbtn icon" data-ly="dup" title="Дублировать">⧉</button>
+      <button class="sbtn icon" data-ly="up" title="Выше">▲</button>
+      <button class="sbtn icon" data-ly="down" title="Ниже">▼</button>
+      <button class="sbtn icon" data-ly="merge" title="Объединить с нижним">⤓</button>
+      <button class="sbtn icon" data-ly="clear" title="Очистить слой">⌫</button>
+      <button class="sbtn icon danger" data-ly="del" title="Удалить слой">🗑</button>
+    </div>
+  </section>
+
+  <section class="pnl">
+    <h4>🎯 Дизайн-бриф</h4>
+    <div class="brief" id="brief"></div>
+    <div class="pnl-row"><button class="sbtn" id="briefNew">🎲 Другой</button><button class="sbtn accent" id="briefStart">▶ Начать</button><span class="brief-timer" id="briefTimer"></span></div>
+  </section>
+</aside>
+
+<!-- ============ СТАТУС ============ -->
+<footer class="s-status">
+  <span id="stTool">Кисть</span><span id="stSize">1080 × 1080</span><span id="stPos">—</span><span id="stLayer">Слой 1</span><span class="st-keys">B кисть · E ластик · G заливка · I пипетка · T текст · V двигать · пробел — рука · [ ] размер · колесо — масштаб</span>
+</footer>
+
+<!-- ============ НОВЫЙ ХОЛСТ ============ -->
+<dialog class="dlg s-dlg" id="newDlg">
+  <button class="dlg-x" data-close aria-label="Закрыть">✕</button>
+  <div class="s-dlg-in">
+    <h2>Новый холст</h2>
+    <div class="presets" id="presets"></div>
+    <div class="custom">
+      <label>Ширина <input type="number" id="nW" value="1080" min="16" max="4096"></label>
+      <label>Высота <input type="number" id="nH" value="1080" min="16" max="4096"></label>
+      <label>Фон <select id="nBg"><option value="#ffffff">Белый</option><option value="#F6F1E7">Бумага</option><option value="#16140F">Чёрный</option><option value="">Прозрачный</option></select></label>
+    </div>
+    <p class="hint">Текущий рисунок будет заменён. Сначала сохрани его в галерею или скачай.</p>
+    <button class="btn btn-blue" id="nOk">Создать</button>
+  </div>
+</dialog>
+
+<input type="file" id="fileIn" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="immersion.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

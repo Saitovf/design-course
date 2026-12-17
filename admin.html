@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка · Дизайн/01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='32' cy='36' r='26' fill='%23E8432E'/><rect x='46' y='44' width='46' height='46' fill='%232350E0'/><polygon points='14,92 34,56 54,92' fill='%23FFC21A'/></svg>">
+<style>
+.adm{padding:36px 0 100px}
+.adm-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.adm-head h1{font-size:clamp(30px,4vw,44px)}
+.adm-head .btn{margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.kpi{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.kpi small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-family:var(--display);font-size:30px;line-height:1.1;margin-top:4px}
+.kpi.g{background:color-mix(in srgb,var(--green) 16%,var(--paper))}.kpi.r{background:color-mix(in srgb,var(--red) 14%,var(--paper))}.kpi.y{background:color-mix(in srgb,var(--yellow) 30%,var(--paper))}
+.tools{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.tools input{border:var(--bw) solid var(--ink);border-radius:999px;padding:10px 16px;background:var(--paper);min-width:260px;font-size:15px}
+.seg{display:inline-flex;border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.users{display:grid;gap:14px}
+.u{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(150px,.9fr) minmax(180px,1fr) auto;gap:18px;align-items:center;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.u .who b{font-size:16px;display:block}
+.u .who small{color:var(--muted);font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-weight:800;font-size:12.5px;background:color-mix(in srgb,var(--green) 22%,var(--paper))}
+.st.soon{background:var(--yellow)}.st.off{background:color-mix(in srgb,var(--red) 30%,var(--paper))}.st.adm{background:var(--violet);color:#fff}
+.u .meta{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}
+.bar{height:8px;border-radius:999px;background:var(--soft);border:1.5px solid var(--ink);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green)}
+.u .prog{font-size:13px;font-weight:700}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.acts button:hover{background:var(--ink);color:var(--bg)}
+.acts button.pri{background:var(--green);color:#fff}
+.acts button.dan:hover{background:var(--red);border-color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--muted);font-weight:700;border:2.5px dashed var(--ink);border-radius:18px}
+dialog{border:var(--bw) solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:0;width:min(980px,96vw);max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(22,20,15,.5)}
+.dl-head{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:var(--bw) solid var(--ink);background:var(--yellow);position:sticky;top:0;z-index:2}
+.dl-head h2{font-size:22px}
+.dl-head .x{margin-left:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+.dl-body{padding:22px 24px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fld label{display:block;font-weight:800;font-size:13px;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;border:var(--bw) solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:15px;font-family:inherit}
+.fld textarea{min-height:84px;resize:vertical}
+.fld .help{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.pw-row{display:flex;gap:8px}.pw-row input{flex:1}
+.pw-row button{border:var(--bw) solid var(--ink);border-radius:12px;background:var(--paper);padding:0 12px;cursor:pointer;font-weight:800}
+fieldset{border:var(--bw) solid var(--ink);border-radius:16px;padding:14px 16px 16px;background:var(--paper)}
+legend{font-family:var(--display);font-size:15px;padding:0 8px}
+.lsn-tools{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.lsn-tools button{border:2px solid var(--ink);background:var(--bg);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px;cursor:pointer}
+.wk-t{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 6px;display:flex;align-items:center;gap:8px}
+.wk-t button{border:1.5px solid var(--ink);background:none;border-radius:999px;font-size:11px;padding:1px 8px;cursor:pointer;font-weight:800;text-transform:none;letter-spacing:0;color:var(--ink)}
+.lsns{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.lsn{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;padding:6px 8px;border-radius:10px;cursor:pointer;line-height:1.3}
+.lsn:hover{background:var(--soft)}
+.lsn input{accent-color:var(--blue);margin-top:2px;flex:none}
+.lsn em{font-style:normal;color:var(--muted);font-weight:800;flex:none}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.dl-foot{display:flex;gap:12px;justify-content:flex-end;align-items:center;padding:16px 24px;border-top:var(--bw) solid var(--ink);background:var(--paper);position:sticky;bottom:0}
+.dl-foot .err{color:var(--red);font-weight:800;margin-right:auto}
+.cred{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:16px;padding:18px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:15px;white-space:pre-wrap;line-height:1.7;user-select:all}
+.cred-warn{font-weight:700;color:var(--muted)}
+.adm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:999px;z-index:300}
+@media (max-width:980px){.kpis{grid-template-columns:1fr 1fr}.u{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Дизайн/01</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#program">Программа</a>
+      <a href="career.html">💼 Карьера</a>
+      <a href="studio.html">🎨 Студия</a>
+      <a href="reader.html">📖 Читалка</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<main class="wrap adm">
+  <div class="adm-head">
+    <div><span class="eyebrow">🛠 Админка</span><h1 style="margin-top:12px">Ученики</h1></div>
+    <button class="btn btn-blue" id="addBtn" type="button">＋ Новый ученик</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Поиск" aria-label="Поиск">
+    <div class="seg" id="flt" role="group"><button class="on" data-f="all">Все</button><button data-f="active">Активна</button><button data-f="soon">≤ 5 дней</button><button data-f="off">Истекла</button></div>
+  </div>
+  <div class="users" id="users"><div class="empty">…</div></div>
+</main>
+
+<!-- создание / изменение ученика -->
+<dialog id="ed">
+  <form method="dialog" id="edForm" novalidate>
+    <div class="dl-head"><h2 id="edTitle">Новый ученик</h2><button class="x" type="button" data-close aria-label="Закрыть">✕</button></div>
+    <div class="dl-body">
+      <div class="row">
+        <div class="fld"><label for="fName">Имя</label><input id="fName" required placeholder="Имя Фамилия" autocomplete="off"></div>
+        <div class="fld"><label for="fLogin">Логин</label><input id="fLogin" required autocapitalize="none" spellcheck="false" autocomplete="off"><div class="help">латиница, цифры, точка, дефис</div></div>
+        <div class="fld" id="pwFld"><label for="fPw">Пароль</label><div class="pw-row"><input id="fPw" autocomplete="off" spellcheck="false" placeholder="придумается сам"><button type="button" id="genPw" title="Сгенерировать">🎲</button></div><div class="help">оставь пустым — сервер придумает надёжный</div></div>
+        <div class="fld" id="daysFld"><label for="fDays">Срок подписки, дней</label><input id="fDays" type="number" min="1" max="3650" value="30"></div>
+      </div>
+      <fieldset>
+        <legend>🎯 Индивидуальный курс</legend>
+        <div class="row">
+          <div class="fld"><label for="fTpl">Шаблон курса</label><select id="fTpl">
+            <option value="full">Весь курс · 28 уроков</option>
+            <option value="two">Курс + карьерный трек · 2 месяца</option>
+            <option value="w12">Быстрый старт · недели 1–2</option>
+            <option value="w3">Цвет и шрифт · неделя 3</option>
+            <option value="w4">Сетки и интерфейсы · неделя 4</option>
+            <option value="logo">Знаки и логотипы</option>
+            <option value="career">Только карьерный трек</option>
+            <option value="none">Пусто — выберу сам</option>
+          </select></div>
+          <div class="fld"><label for="fTitle">Название курса</label><input id="fTitle" placeholder="Мой курс"></div>
+          <div class="fld"><label for="fStart">Дата старта</label><input id="fStart" type="date"></div>
+          <div class="fld"><label for="fPer">Уроков в неделю</label><input id="fPer" type="number" min="1" max="7" value="5"></div>
+        </div>
+        <div class="fld" style="margin-top:12px"><label>Уроки курса <span id="c1n"></span></label><div class="lsn-tools"><button type="button" data-all="c1">все</button><button type="button" data-none="c1">снять</button></div><div id="c1"></div></div>
+        <div class="fld" style="margin-top:12px"><label>Задания карьерного трека <span id="c2n"></span></label><div class="lsn-tools"><button type="button" data-all="c2">все</button><button type="button" data-none="c2">снять</button></div><div id="c2"></div></div>
+        <div class="row" style="margin-top:12px">
+          <div class="fld"><label for="fGoal">🏁 Цель</label><textarea id="fGoal" placeholder="Например: собрать портфолио из 3 работ и сделать логотип для своего проекта"></textarea></div>
+          <div class="fld"><label for="fMsg">💬 Сообщение от преподавателя</label><textarea id="fMsg" placeholder="Видно ученику на странице «Мой курс»"></textarea></div>
+        </div>
+        <div class="fld" style="margin-top:12px"><label for="fTasks">Дополнительные задания</label><textarea id="fTasks" placeholder="По одному на строку&#10;Нарисовать 3 варианта логотипа&#10;Прочитать «Книгу-ракету» в Читалке"></textarea></div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="fStrict"> <span>Только уроки из плана</span> <small style="color:var(--muted);font-weight:600">— остальные уроки будут закрыты заглушкой</small></label>
+      </fieldset>
+      <div class="fld"><label for="fNote">Заметка (видна только тебе)</label><input id="fNote" placeholder="телефон, оплата, откуда пришёл…"></div>
+    </div>
+    <div class="dl-foot"><span class="err" id="edErr" role="alert"></span><button class="btn sm" type="button" data-close>Отмена</button><button class="btn btn-blue sm" type="submit" id="edSave">Создать ученика</button></div>
+  </form>
+</dialog>
+
+<!-- данные для входа -->
+<dialog id="cr" style="width:min(520px,94vw)">
+  <div class="dl-head" style="background:var(--green);color:#fff"><h2>🔑 Данные для входа</h2><button class="x" type="button" data-close aria-label="Закрыть">✕</button></div>
+  <div class="dl-body">
+    <div class="cred" id="credTxt" data-noi18n></div>
+    <p class="cred-warn">Пароль показывается один раз — сервер хранит только его хэш. Скопируй и отправь ученику.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-blue sm" type="button" id="copyBtn">📋 Скопировать</button></div>
+  </div>
+</dialog>
+
+<script src="data/course.js"></script>
+<script src="data/w1.js"></script>
+<script src="data/w2.js"></script>
+<script src="data/w3.js"></script>
+<script src="data/w4.js"></script>
+<script src="data/course2.js"></script>
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/lessons-kk.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
